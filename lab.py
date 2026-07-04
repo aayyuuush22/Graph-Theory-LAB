@@ -13,29 +13,22 @@ st.set_page_config(
     layout="wide"
 )
 
+from pathlib import Path
+
 # ==========================================================
 # PATHS
 # ==========================================================
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).resolve().parent
 
-THEORY_DIR = BASE_DIR / "theory"
+# If app.py is inside a folder (like src/), move to project root
+if not (BASE_DIR / "theory").exists():
+    BASE_DIR = BASE_DIR.parent
 
-DOC_DIR = BASE_DIR / "DOCUMENTS"
+def get_path(*parts):
+    return BASE_DIR.joinpath(*parts)
 
-NETWORKX_DIR = BASE_DIR / "CODES" / "networkx"
-
-WITHOUT_DIR = BASE_DIR / "CODES" / "without_networkx"
-
-PSEUDO_DIR = BASE_DIR / "CODES" / "Pseudo Code"
-
-OUTPUT_NX = BASE_DIR / "OUTPUTS" / "networkx"
-
-OUTPUT_WNX = BASE_DIR / "OUTPUTS" / "without_networkx"
-
-OUTPUT_PSEUDO = BASE_DIR / "OUTPUTS" / "pseudocode"
-
-LOGO = BASE_DIR / "assets" / "graph_home.png"
+LOGO = get_path("assets", "graph_home.png")
 
 # ==========================================================
 # CUSTOM CSS
@@ -142,21 +135,21 @@ st.sidebar.markdown("---")
 # FILE LOCATIONS
 # ==========================================================
 
-theory_file = THEORY_DIR / f"exp{exp_no}.md"
+theory_file = get_path("theory", f"exp{exp_no}.md")
 
-networkx_file = NETWORKX_DIR / f"exp{exp_no}.py"
+networkx_file = get_path("CODES", "networkx", f"exp{exp_no}.py")
 
-without_file = WITHOUT_DIR / f"exp{exp_no}a.py"
+without_file = get_path("CODES", "without_networkx", f"exp{exp_no}a.py")
 
-pseudo_file = PSEUDO_DIR / f"exp{exp_no}b.py"
+pseudo_file = get_path("CODES", "Pseudo Code", f"exp{exp_no}b.py")
 
-doc_file = DOC_DIR / f"Experiment No. {exp_no:02d}.docx"
+doc_file = get_path("DOCUMENTS", f"Experiment No. {exp_no:02d}.docx")
 
-output_nx = OUTPUT_NX / f"output{exp_no}.png"
+output_nx = get_path("OUTPUTS", "networkx", f"output{exp_no}.png")
 
-output_wnx = OUTPUT_WNX / f"output{exp_no}.png"
+output_wnx = get_path("OUTPUTS", "without_networkx", f"output{exp_no}.png")
 
-output_pseudo = OUTPUT_PSEUDO / f"output{exp_no}.png"
+output_pseudo = get_path("OUTPUTS", "pseudocode", f"output{exp_no}.png")
 
 # ==========================================================
 # TITLE
