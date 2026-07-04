@@ -13,22 +13,13 @@ st.set_page_config(
     layout="wide"
 )
 
-from pathlib import Path
-
 # ==========================================================
 # PATHS
 # ==========================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 
-# If app.py is inside a folder (like src/), move to project root
-if not (BASE_DIR / "theory").exists():
-    BASE_DIR = BASE_DIR.parent
-
-def get_path(*parts):
-    return BASE_DIR.joinpath(*parts)
-
-LOGO = get_path("assets", "graph_home.png")
+LOGO = BASE_DIR / "graph_home.png"
 
 # ==========================================================
 # CUSTOM CSS
@@ -135,21 +126,22 @@ st.sidebar.markdown("---")
 # FILE LOCATIONS
 # ==========================================================
 
-theory_file = get_path("theory", f"exp{exp_no}.md")
+theory_file = BASE_DIR / f"exp{exp_no}.md"
 
-networkx_file = get_path("CODES", "networkx", f"exp{exp_no}.py")
+networkx_file = BASE_DIR / f"exp{exp_no}.py"
 
-without_file = get_path("CODES", "without_networkx", f"exp{exp_no}a.py")
+without_file = BASE_DIR / f"exp{exp_no}a.py"
 
-pseudo_file = get_path("CODES", "Pseudo Code", f"exp{exp_no}b.py")
+pseudo_file = BASE_DIR / f"exp{exp_no}b.py"
 
-doc_file = get_path("DOCUMENTS", f"Experiment No. {exp_no:02d}.docx")
+doc_file = BASE_DIR / f"Experiment No. {exp_no:02d}.docx"
 
-output_nx = get_path("OUTPUTS", "networkx", f"output{exp_no}.png")
+# Change these filenames if yours are different
+output_nx = BASE_DIR / f"output{exp_no}.png"
 
-output_wnx = get_path("OUTPUTS", "without_networkx", f"output{exp_no}.png")
+output_wnx = BASE_DIR / f"output{exp_no}_wnx.png"
 
-output_pseudo = get_path("OUTPUTS", "pseudocode", f"output{exp_no}.png")
+output_pseudo = BASE_DIR / f"output{exp_no}_pseudo.png"
 
 # ==========================================================
 # TITLE
