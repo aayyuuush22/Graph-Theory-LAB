@@ -1,0 +1,24 @@
+# Experiment 10
+
+
+
+Aim: To implement a method that determines whether a graph contains a Hamiltonian circuit i.e. a cycle that visits every vertex exactly once. 
+
+
+
+A Hamiltonian circuit is a closed path in a graph that visits every vertex exactly once and finally returns to the starting vertex. The concept is named after the Irish mathematician Sir William Rowan Hamilton, who introduced a mathematical puzzle based on visiting different locations exactly one time before returning to the original position. In graph theory, Hamiltonian circuits are very important because they help in solving many real-world problems related to routing, scheduling, communication networks, and optimization. A graph that contains at least one Hamiltonian circuit is called a Hamiltonian graph.
+
+In a Hamiltonian circuit, every vertex of the graph must be included exactly one time in the cycle. Unlike Eulerian circuits, where the focus is on traversing every edge exactly once, Hamiltonian circuits concentrate on visiting every vertex once. If a path visits every vertex exactly once but does not return to the starting vertex, then it is called a Hamiltonian path instead of a Hamiltonian circuit. Determining whether a graph contains a Hamiltonian circuit is one of the classical problems in graph theory and computer science. There is no simple universal formula to determine Hamiltonian circuits for every graph, and therefore algorithms are generally used to search for them.
+
+Hamiltonian circuits have many practical applications. They are used in travelling salesman problems where a salesman must visit each city exactly once and return to the starting city while minimizing distance or cost. They are also used in computer networking, route planning, DNA sequencing, robotics, and logistics systems. Because of their importance in optimization problems, Hamiltonian circuits are widely studied in mathematics and computer science.
+
+A graph is said to be Hamiltonian if there exists at least one cycle that contains all vertices of the graph exactly once. Certain sufficient conditions help in identifying Hamiltonian graphs. One important condition is Dirac’s theorem, which states that a simple graph with n vertices is Hamiltonian if every vertex has degree greater than or equal to n/2, where n is greater than or equal to 3. Another condition is Ore’s theorem, which states that if the sum of degrees of every pair of non-adjacent vertices is greater than or equal to the number of vertices in the graph, then the graph is Hamiltonian. These conditions do not guarantee necessity, but they provide useful methods for checking whether Hamiltonian circuits may exist.
+
+The algorithm used to find a Hamiltonian circuit generally follows the backtracking method. In this approach, a path is constructed step by step by adding vertices one at a time. At every stage, the algorithm checks whether the selected vertex can be safely added to the current path. A vertex can be added only if it is adjacent to the previously added vertex and has not already been included in the path. If at some point no valid vertex can be added, the algorithm backtracks by removing the last added vertex and tries another possibility. This process continues until either a Hamiltonian circuit is formed or all possibilities are exhausted.
+
+The Hamiltonian circuit algorithm begins by selecting a starting vertex and placing it in the path. The algorithm then recursively searches for the next valid vertex connected to the current vertex. Each newly selected vertex is marked as visited so that it cannot appear again in the path. When all vertices are visited, the algorithm checks whether the last vertex is connected back to the starting vertex. If such an edge exists, a Hamiltonian circuit is obtained. Otherwise, the algorithm backtracks and searches for another possible arrangement.
+
+The time complexity of the Hamiltonian circuit problem is very high because the algorithm may need to examine many possible arrangements of vertices. In the worst case, the complexity becomes factorial in nature, which makes the problem computationally expensive for large graphs. Due to this reason, the Hamiltonian circuit problem is classified as an NP-complete problem in computational theory. Despite the complexity, backtracking algorithms are commonly used for smaller graphs and educational purposes because they clearly demonstrate the logic of recursive searching and path construction.
+
+Thus, Hamiltonian circuits form an important topic in graph theory because they deal with vertex traversal problems and provide solutions for many optimization-based applications. Their study combines mathematical theory, algorithm design, and practical problem-solving techniques, making them one of the most significant concepts in discrete mathematics and computer science.
+
